@@ -1,0 +1,93 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+body {
+  @apply bg-ink-950 text-slate-200 antialiased;
+}
+
+::selection {
+  @apply bg-brand-500/40 text-white;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar { width: 8px; height: 8px; }
+::-webkit-scrollbar-track { background: #0b1220; }
+::-webkit-scrollbar-thumb { background: #243352; border-radius: 4px; }
+::-webkit-scrollbar-thumb:hover { background: #38bdf8; }
+
+/* Gradient text helper */
+.text-gradient {
+  @apply bg-clip-text text-transparent bg-gradient-to-r from-brand-300 via-brand-400 to-accent-400;
+}
+
+/* Glass panel */
+.glass {
+  @apply bg-white/[0.04] border border-white/[0.08] backdrop-blur-xl;
+}
+
+/* Animated gradient blobs background */
+.bg-scene {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse 80% 50% at 20% -10%, rgba(14, 165, 233, 0.14), transparent),
+    radial-gradient(ellipse 60% 40% at 90% 10%, rgba(99, 102, 241, 0.12), transparent),
+    radial-gradient(ellipse 70% 50% at 50% 110%, rgba(56, 189, 248, 0.08), transparent),
+    #070b14;
+}
+.blob {
+  position: absolute;
+  border-radius: 9999px;
+  filter: blur(90px);
+  opacity: 0.35;
+  animation: drift 18s ease-in-out infinite alternate;
+}
+.blob-1 { width: 480px; height: 480px; background: #0ea5e9; top: -120px; left: -100px; }
+.blob-2 { width: 420px; height: 420px; background: #6366f1; top: 30%; right: -140px; animation-delay: -6s; }
+.blob-3 { width: 380px; height: 380px; background: #22d3ee; bottom: -140px; left: 30%; animation-delay: -12s; }
+
+@keyframes drift {
+  0%   { transform: translate(0, 0) scale(1); }
+  50%  { transform: translate(60px, -40px) scale(1.15); }
+  100% { transform: translate(-40px, 50px) scale(0.95); }
+}
+
+/* Skeleton shimmer */
+.skeleton {
+  background: linear-gradient(90deg, #16223c 25%, #24365e 50%, #16223c 75%);
+  background-size: 800px 100%;
+  @apply animate-shimmer rounded-lg;
+}
+
+/* Glow ring on interactive cards */
+.glow-card {
+  transition: box-shadow 0.25s ease, border-color 0.25s ease, transform 0.2s ease;
+}
+.glow-card:hover {
+  box-shadow: 0 0 0 1px rgba(56, 189, 248, 0.5), 0 12px 40px -12px rgba(56, 189, 248, 0.35);
+}
+
+/* Primary button shine sweep */
+.btn-shine {
+  position: relative;
+  overflow: hidden;
+}
+.btn-shine::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(105deg, transparent 40%, rgba(255,255,255,0.35) 50%, transparent 60%);
+  transform: translateX(-120%);
+  transition: transform 0.6s ease;
+}
+.btn-shine:hover::after {
+  transform: translateX(120%);
+}
+
+/* Match similarity color coding */
+.sim-high { @apply text-emerald-300; }
+.sim-mid  { @apply text-brand-300; }
+.sim-low  { @apply text-amber-300; }
